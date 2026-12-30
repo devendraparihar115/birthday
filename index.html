@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Rishi Bhaiya</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;overflow:hidden;
+font-family:system-ui,sans-serif;color:#fff;text-align:center;
+background:radial-gradient(circle at 50% 0%,#254d82,#101a38 55%,#080d20)}
+.card{width:min(92%,440px);padding:32px 23px;border:1px solid #ffffff35;border-radius:27px;
+background:#ffffff12;backdrop-filter:blur(12px);box-shadow:0 20px 70px #0007;position:relative;z-index:2}
+.top{font-size:2rem;letter-spacing:5px}
+h1{font-size:clamp(2.4rem,10vw,3.6rem);line-height:1.05;margin:12px 0;
+background:linear-gradient(90deg,#ffe49a,#9ee7ff,#c7a8ff);
+-webkit-background-clip:text;background-clip:text;color:transparent}
+.name{font-size:1.65rem;font-weight:850;color:#ffe49a;margin:12px}
+.cake{font-size:5rem;margin:17px 0;animation:bob 2s ease-in-out infinite}
+p{line-height:1.7;color:#e8efff}
+button{border:0;border-radius:999px;padding:14px 23px;margin-top:12px;
+background:linear-gradient(90deg,#ffe49a,#9ee7ff);color:#14213d;font-size:1rem;font-weight:800;cursor:pointer}
+#message{display:none;margin-top:20px;padding:16px;border-radius:17px;background:#ffffff12;line-height:1.7;color:#fff}
+.small{font-size:.82rem;color:#c4d4f3;margin-top:20px}
+.spark{position:fixed;top:-25px;z-index:1;pointer-events:none;animation:fall linear forwards}
+@keyframes bob{50%{transform:translateY(-9px) rotate(2deg)}}
+@keyframes fall{to{transform:translateY(110vh) rotate(700deg);opacity:0}}
+</style>
+</head>
+<body>
+<main class="card">
+<div class="top">🎉 ✨ 🎈</div>
+<h1>Happy Birthday!</h1>
+<div class="name">Rishi Bhaiya ❤️</div>
+<div class="cake">🎂</div>
+<p>To an amazing big brother,<br>may your year be full of happiness, good health, success and unforgettable moments.</p>
+<button onclick="surprise()">Open your birthday surprise 🎁</button>
+<div id="message">Bhaiya, thank you for always being someone to look up to. ❤️<br>
+May you keep smiling, keep growing and achieve everything you work for.<br>
+<strong>Wishing you the happiest birthday, Rishi Bhaiya! 🥳</strong></div>
+<div class="small">A little surprise, made with love 💙</div>
+</main>
+<script>
+function surprise(){
+ document.getElementById('message').style.display='block';
+ const pieces=['🎊','✨','💙','🎉','⭐','🎈'];
+ for(let i=0;i<70;i++){
+  const s=document.createElement('span');s.className='spark';
+  s.textContent=pieces[Math.floor(Math.random()*pieces.length)];
+  s.style.left=Math.random()*100+'vw';
+  s.style.animationDuration=(2+Math.random()*3)+'s';
+  s.style.fontSize=(16+Math.random()*20)+'px';
+  document.body.appendChild(s);setTimeout(()=>s.remove(),5500);
+ }
+}
+</script>
+</body>
+</html>
